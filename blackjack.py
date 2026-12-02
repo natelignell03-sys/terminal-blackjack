@@ -18,7 +18,21 @@ deck = Deck()
 wins = 0
 losses = 0
 ties = 0
-
+# Welcome message and game instructions
+print("\n================================")
+print("       WELCOME TO BLACKJACK!")
+print("================================")
+print("HOW TO PLAY:")
+print("- Your goal is to get closer to 21 than the dealer.")
+print("- Going over 21 means you bust and lose.")
+print("- Number cards are worth their face value.")
+print("- Face cards (J, Q, K) are worth 10.")
+print("- Aces are worth 1 or 11.")
+print("- Type 'hit' to draw another card.")
+print("- Type 'stand' to keep your current hand.")
+print("- The dealer draws until reaching at least 17.")
+print("================================")
+print("Good luck!\n")
 while True:
     start_game = input("Type 'play' to begin a new game: ").strip().lower()
     if start_game == "play":
@@ -28,6 +42,9 @@ while True:
 # Game Loop
 # ---------
 while True:
+    print("\n================================")
+    print("          NEW ROUND")
+    print("================================")
     print("\n" + "-" * 40)
     dealer_score = 0
     player_score = 0
@@ -66,13 +83,14 @@ while True:
     dealer_score = dealer.get_score()
     if player_score == 21 and dealer_score == 21:
         print("\nYou and the dealer have Blackjack! It's a tie!")
-        # Show dealer's full hand
         show_hand("Dealer", dealer.hand)
+        ties += 1
         round_over = True
 
     elif dealer_score == 21:
         print("\nDealer has Blackjack! You lose.")
         show_hand("Dealer", dealer.hand)
+        losses += 1
         round_over = True
 
     # -----------
@@ -85,6 +103,7 @@ while True:
             if player_score == 21:
                 print("Blackjack! You win!")
                 show_hand("Dealer", dealer.hand)
+                wins += 1
                 round_over = True
                 break
 
@@ -109,6 +128,7 @@ while True:
             # Player bust logic
             if player_score > 21:
                 print("You bust!")
+                losses += 1
                 player_bust = True
                 break
 
@@ -121,6 +141,7 @@ while True:
         if player_bust:
             show_hand("Dealer", dealer.hand)
             print("Dealer wins!")
+            losses += 1
             round_over = True
         
         # ------------
