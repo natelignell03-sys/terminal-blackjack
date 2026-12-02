@@ -14,6 +14,10 @@ def show_hand(name, hand):
 dealer = Dealer()
 player = Player()
 deck = Deck()
+# Track results across multiple rounds
+wins = 0
+losses = 0
+ties = 0
 
 while True:
     start_game = input("Type 'play' to begin a new game: ").strip().lower()
@@ -136,12 +140,23 @@ while True:
             if dealer_score > 21:
                 print("Dealer busts!")
                 print("You win!")
+                wins += 1
             elif player_score > dealer_score:
                 print("You win!")
+                wins += 1
             elif dealer_score > player_score:
                 print("Dealer wins!")
+                losses += 1
             else:
                 print("It's a tie!")
+                ties += 1
+    # Display the scoreboard after each round
+    print("\n===== SESSION SCOREBOARD =====")
+    print("Wins:", wins)
+    print("Losses:", losses)
+    print("Ties:", ties)
+    print("==============================")
+
 
     # Final Score
     print(f"\nFinal Scores — You: {player_score} | Dealer: {dealer_score}")
